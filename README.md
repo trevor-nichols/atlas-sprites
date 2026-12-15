@@ -28,7 +28,7 @@ cd atlas-sprites
 uv venv --python 3.12
 source .venv/bin/activate
 uv pip install .
-hf download trevor-nichols/atlas-v1-text --local-dir weights/text
+hf download trevor-nichols/atlas-v1-text --revision v1.0.0 --local-dir weights/text
 atlas-sprites --model weights/text --prompt "A purple wizard with a crooked hat" --seed 713 --output wizard.png
 ```
 
@@ -37,7 +37,7 @@ The first text prompt downloads a pinned [Voyage 4 Nano](https://huggingface.co/
 For a reference, download the second model. These commands use the same illustration and seed. The second adds a color cue.
 
 ```sh
-hf download trevor-nichols/atlas-v1-multimodal --local-dir weights/multimodal
+hf download trevor-nichols/atlas-v1-multimodal --revision v1.0.0 --local-dir weights/multimodal
 atlas-sprites --model weights/multimodal --image showcase/inputs/potion.png --fit --output bottle.png
 atlas-sprites --model weights/multimodal --image showcase/inputs/potion.png --fit --prompt "A round glass bottle of purple potion with a cork" --output potion.png
 ```
@@ -96,3 +96,7 @@ Several drawings can fit one prompt. Similarity to the target can miss a good al
 Atlas works best with one subject. Small lettering, precise poses, unfamiliar compounds and relationships between objects can be unreliable. Combined conditioning can change the outline along with an attribute. Inspect edges on the intended background before importing into a game.
 
 ![One unchanged transparent sprite on checkerboard, cream and dusk backgrounds](showcase/transparency.png)
+
+## License
+
+Atlas Sprites 1.0.0, Atlas Sprite Studio and both Atlas v1 generator checkpoints are available under the [Apache License 2.0](LICENSE). The original dataset, separately downloaded encoder and other third-party materials retain their respective terms. See the [credits and notices](THIRD_PARTY.md).

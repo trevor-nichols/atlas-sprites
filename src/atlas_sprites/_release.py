@@ -1,5 +1,5 @@
-"""Checksums of the exact RC1 configurations. Each also pins its weight file."""
+"""Checksums of the Atlas v1.0.0 configurations. Each also pins its weight file."""
 CONFIG_HASHES = frozenset({
-    "ca8906ad583dd5e49f019888e1c52c320f458f60eda2b9beddd022d7d6f03699",
-    "83953a65e8434d2f84aa008e2dc30b08250d38ba3c1125253eb1649868f9af6e",
+    "5cbe0589d835343e63f53260f54c61d2ecc41e8203bd727a4964095be8cf98d0",
+    "3557c600f6270df93128e148ce847267b84e9e7e1ee9f734473f504ba6ac41c1",
 })

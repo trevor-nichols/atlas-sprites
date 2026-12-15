@@ -1,5 +1,6 @@
 {
   "format_version": 1,
+  "release": "1.0.0",
   "description": "Curated Atlas v1 generations, listed in reading order for each board.",
   "environment": {
     "device": "mps",
@@ -13,21 +14,23 @@
   "models": {
     "text": {
       "repo_id": "trevor-nichols/atlas-v1-text",
+      "revision": "v1.0.0",
       "training_step": 200000,
       "weights": "ema",
       "encoder": "MongoDB/voyage-4-nano",
       "encoder_revision": "587d8d6dcaec029a9779c2098d6af020e4a07c01",
       "model_sha256": "90cd9964d573fc4120b1301d6aba41ba5de704b09fa77c92d6f5c0606c552d0b",
-      "config_sha256": "ca8906ad583dd5e49f019888e1c52c320f458f60eda2b9beddd022d7d6f03699"
+      "config_sha256": "5cbe0589d835343e63f53260f54c61d2ecc41e8203bd727a4964095be8cf98d0"
     },
     "multimodal": {
       "repo_id": "trevor-nichols/atlas-v1-multimodal",
+      "revision": "v1.0.0",
       "training_step": 225000,
       "weights": "ema",
       "encoder": "MongoDB/voyage-4-nano",
       "encoder_revision": "587d8d6dcaec029a9779c2098d6af020e4a07c01",
       "model_sha256": "5a258931533ceca98abd06c68f55bf0acc348be87c86442d569e420eafa057b1",
-      "config_sha256": "83953a65e8434d2f84aa008e2dc30b08250d38ba3c1125253eb1649868f9af6e"
+      "config_sha256": "3557c600f6270df93128e148ce847267b84e9e7e1ee9f734473f504ba6ac41c1"
     }
   },
   "inputs": {

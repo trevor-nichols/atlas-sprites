@@ -1,6 +1,6 @@
 {
   "device": "mps",
-  "release": "1.0.0rc1",
+  "release": "1.0.0",
   "fit": false,
   "hard_alpha": false,
   "outputs": [

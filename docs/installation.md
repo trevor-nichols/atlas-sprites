@@ -51,8 +51,8 @@ We checked both generators on Apple Silicon with Python 3.14 and the text specia
 The package installs the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli). Run either or both commands from the checkout. The [text specialist](https://huggingface.co/trevor-nichols/atlas-v1-text) is the default recommendation for text. The [multimodal model](https://huggingface.co/trevor-nichols/atlas-v1-multimodal) accepts images, text or both.
 
 ```sh
-hf download trevor-nichols/atlas-v1-text --local-dir weights/text
-hf download trevor-nichols/atlas-v1-multimodal --local-dir weights/multimodal
+hf download trevor-nichols/atlas-v1-text --revision v1.0.0 --local-dir weights/text
+hf download trevor-nichols/atlas-v1-multimodal --revision v1.0.0 --local-dir weights/multimodal
 ```
 
 Allow approximately 1.27 GB per generator and 705 MB for the shared text encoder, in addition to Python and PyTorch. Each generator directory needs its matching `config.json` and `model.safetensors`. The package checks the configuration against a pinned SHA-256 digest, then verifies the weights against the configuration. Preserve both files byte for byte. If verification fails, check that the model and package versions match, then download a fresh copy.
