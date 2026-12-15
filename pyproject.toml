@@ -24,7 +24,7 @@ atlas-sprites = "atlas_sprites.cli:main"
 packages = ["src/atlas_sprites"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/atlas_sprites", "README.md", "docs", "tests", "examples", "THIRD_PARTY.md", "pyproject.toml", "requirements-macos.txt"]
+include = ["src/atlas_sprites", "README.md", "docs", "tests", "examples", "showcase", "THIRD_PARTY.md", "pyproject.toml", "requirements-macos.txt"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "THIRD_PARTY.md" = "atlas_sprites/THIRD_PARTY.md"

@@ -1,0 +1,1175 @@
+{
+  "format_version": 1,
+  "description": "Curated Atlas v1 generations, listed in reading order for each board.",
+  "environment": {
+    "device": "mps",
+    "generator_dtype": "bfloat16",
+    "torch": "2.15.0",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.5",
+    "Pillow": "12.3.0"
+  },
+  "models": {
+    "text": {
+      "repo_id": "trevor-nichols/atlas-v1-text",
+      "training_step": 200000,
+      "weights": "ema",
+      "encoder": "MongoDB/voyage-4-nano",
+      "encoder_revision": "587d8d6dcaec029a9779c2098d6af020e4a07c01",
+      "model_sha256": "90cd9964d573fc4120b1301d6aba41ba5de704b09fa77c92d6f5c0606c552d0b",
+      "config_sha256": "ca8906ad583dd5e49f019888e1c52c320f458f60eda2b9beddd022d7d6f03699"
+    },
+    "multimodal": {
+      "repo_id": "trevor-nichols/atlas-v1-multimodal",
+      "training_step": 225000,
+      "weights": "ema",
+      "encoder": "MongoDB/voyage-4-nano",
+      "encoder_revision": "587d8d6dcaec029a9779c2098d6af020e4a07c01",
+      "model_sha256": "5a258931533ceca98abd06c68f55bf0acc348be87c86442d569e420eafa057b1",
+      "config_sha256": "83953a65e8434d2f84aa008e2dc30b08250d38ba3c1125253eb1649868f9af6e"
+    }
+  },
+  "inputs": {
+    "inputs/apple.png": {
+      "type": "Photograph",
+      "credit": "Sprinno",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_apple_on_white_background.jpg",
+      "sha256": "70346efde50c97bbbda1076acdda119ea38c491801baa7252ff31a62a67efa77"
+    },
+    "inputs/duck.png": {
+      "type": "Cartoon",
+      "credit": "Atlas",
+      "source": "original",
+      "sha256": "8279004d2d8558bc8ba53ed9c726bf5101412f20b735e308830946fd1fe9e1b7"
+    },
+    "inputs/potion.png": {
+      "type": "Illustration",
+      "credit": "Atlas",
+      "source": "original",
+      "sha256": "f5807ff86a9463f306e35ec662ae2e5fa4f110102c0ca5949a44e580df5a9897"
+    },
+    "inputs/mushroom.png": {
+      "type": "3D render",
+      "credit": "Atlas",
+      "source": "original",
+      "sha256": "2f294abb01d98e5b461f6e233ff4bf0b4a0941e20e35a94fd686a0d07b8d4349"
+    }
+  },
+  "boards": {
+    "hero.png": [
+      "fox-0",
+      "scholar-0",
+      "slime-1"
+    ],
+    "social.png": [
+      "fox-0",
+      "scholar-0",
+      "slime-1",
+      "strawberry-0",
+      "lantern-0",
+      "robot-0",
+      "v-pet-7",
+      "cake-0",
+      "potion-0",
+      "van-1",
+      "frog-1",
+      "rocket-0",
+      "chest-0"
+    ],
+    "text.png": [
+      "scholar-0",
+      "fox-0",
+      "slime-1",
+      "robot-0",
+      "panda-0",
+      "penguin-0",
+      "elixir-1",
+      "key-0",
+      "chest-0",
+      "book-1",
+      "amethyst-0",
+      "lantern-0",
+      "sushi-1",
+      "cake-0",
+      "burger-0",
+      "strawberry-0",
+      "cup-0",
+      "grapes-0",
+      "van-1",
+      "cactus-0",
+      "sailboat-1",
+      "parrot-0",
+      "windmill-0",
+      "sunflower-0"
+    ],
+    "conditioning.png": [
+      "apple-photo-713-1",
+      "duck-ref-1",
+      "mushroom-ref-1",
+      "potion-ref-1",
+      "potion-purple-0",
+      "potion-blue-0",
+      "potion-green-0"
+    ],
+    "variations.png": [
+      "v-pet-0",
+      "v-pet-1",
+      "v-pet-2",
+      "v-pet-3",
+      "v-pet-4",
+      "v-pet-5",
+      "v-pet-6",
+      "v-pet-7",
+      "v-wiz-0",
+      "v-wiz-1",
+      "v-wiz-2",
+      "v-wiz-3",
+      "v-wiz-4",
+      "v-wiz-5",
+      "v-wiz-6",
+      "v-wiz-7",
+      "v-bot-0",
+      "v-bot-1",
+      "v-bot-2",
+      "v-bot-3",
+      "v-bot-4",
+      "v-bot-5",
+      "v-bot-6",
+      "v-bot-7"
+    ],
+    "transparency.png": [
+      "slime-1",
+      "slime-1",
+      "slime-1"
+    ],
+    "combined.png": [
+      "apple-photo-713-1",
+      "apple-photo-713t-1",
+      "potion-ref-1",
+      "potion-purple-1"
+    ]
+  },
+  "outputs": {
+    "amethyst-0": {
+      "file": "outputs/amethyst-0.png",
+      "sha256": "bc83242c18775871c9c3eb95fcb6cf48d6dc68b1d0fef0ef380e1352217d3a9c",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cluster of purple amethyst crystals",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "apple-photo-713-1": {
+      "file": "outputs/apple-photo-713-1.png",
+      "sha256": "4c8aba7f17a1944a2e3064de302e65fbcc29b5551d46c62be10a6692888348e7",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": null,
+        "image": "inputs/apple.png",
+        "seed": 713,
+        "count": 6,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "apple-photo-713t-1": {
+      "file": "outputs/apple-photo-713t-1.png",
+      "sha256": "b8f3cb9e0ae30e595f9b359a7eb1f07b660f39896315636eb2137e890dc96efa",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": "A shiny red apple with a brown stem and a single green leaf",
+        "image": "inputs/apple.png",
+        "seed": 713,
+        "count": 6,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "book-1": {
+      "file": "outputs/book-1.png",
+      "sha256": "0713d1d06e5dd8b6f8f919781e18e1f4b06c1962680c787cfdc2f7934bd266c3",
+      "variant": "text",
+      "generate": {
+        "prompt": "An ancient blue spellbook with a golden star on the cover",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "burger-0": {
+      "file": "outputs/burger-0.png",
+      "sha256": "9be15f738bf875e91183df8a8f4d60074cee3f05cab58ac187b174fa01cb0759",
+      "variant": "text",
+      "generate": {
+        "prompt": "A double cheeseburger with lettuce and tomato",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "cactus-0": {
+      "file": "outputs/cactus-0.png",
+      "sha256": "55f0c43e6fb64078ff681a0d6f1a17e1f3a78a9b4c9b2ed521f7235f4789d04d",
+      "variant": "text",
+      "generate": {
+        "prompt": "A green cactus with a pink flower in a terracotta pot",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "cake-0": {
+      "file": "outputs/cake-0.png",
+      "sha256": "3ac40bfc5e5884b405180e4693fae36ac72a95153c7e0b26a61059623f8bc892",
+      "variant": "text",
+      "generate": {
+        "prompt": "A triangular slice of pink strawberry cake with whipped cream",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "chest-0": {
+      "file": "outputs/chest-0.png",
+      "sha256": "1cfe4a301345b9687fadbc2f2b5b03a387561fe2d63e2007a977a610e4c7b6d5",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wooden treasure chest full of gold coins",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "cup-0": {
+      "file": "outputs/cup-0.png",
+      "sha256": "5c86f7a5d52d19d779ec29168bdd06d59851f29b9c1f3711349a2180b311db51",
+      "variant": "text",
+      "generate": {
+        "prompt": "A steaming cup of tea in a blue mug",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "duck-ref-1": {
+      "file": "outputs/duck-ref-1.png",
+      "sha256": "5748d2fdb063b1674c0546fcef818fae1a15298178313f21f5c88291ffc40016",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": null,
+        "image": "inputs/duck.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "elixir-1": {
+      "file": "outputs/elixir-1.png",
+      "sha256": "1b191536e6a9ff09f13a9767c9bcf19a9bf3541146bd5fa99bc6136fa111052e",
+      "variant": "text",
+      "generate": {
+        "prompt": "A glowing blue elixir in a glass flask with a cork",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "fox-0": {
+      "file": "outputs/fox-0.png",
+      "sha256": "2cbadf022e0c3ad200410945843e458d0e9a81035b54d74af23f6836fd59556d",
+      "variant": "text",
+      "generate": {
+        "prompt": "A sitting orange fox with a white-tipped tail",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "frog-1": {
+      "file": "outputs/frog-1.png",
+      "sha256": "5c7751feafe4d9facb5dc17c237aaae81282efe45af1019cd68cd87d5707f390",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little green frog with a golden crown",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "grapes-0": {
+      "file": "outputs/grapes-0.png",
+      "sha256": "b796a8935e5057f7845bb7881af63e36d9c0f954bb39ba21223e1b1fc0392311",
+      "variant": "text",
+      "generate": {
+        "prompt": "A bunch of purple grapes with a green leaf",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "key-0": {
+      "file": "outputs/key-0.png",
+      "sha256": "831daf7a54c1059cd76ec39417a0ddefb490d1d3bfa4bb43b8ca94dec0705afa",
+      "variant": "text",
+      "generate": {
+        "prompt": "A golden key with a red heart gem",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "lantern-0": {
+      "file": "outputs/lantern-0.png",
+      "sha256": "9c8abc2e09eb51433029f400ff3f146d82bdbf4c314620252acef43c807cc0d0",
+      "variant": "text",
+      "generate": {
+        "prompt": "A glowing brass lantern with a handle",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "mushroom-ref-1": {
+      "file": "outputs/mushroom-ref-1.png",
+      "sha256": "7cfecaf1dd6fe20ce4eedd793e00004f48ce9f1df725f5ff70cce175dff4b1d1",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": null,
+        "image": "inputs/mushroom.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "panda-0": {
+      "file": "outputs/panda-0.png",
+      "sha256": "76c36b80638fad49688d78c15023df58127d2d1c03d313305eec61e57eef5b43",
+      "variant": "text",
+      "generate": {
+        "prompt": "A red panda with a big striped tail",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "parrot-0": {
+      "file": "outputs/parrot-0.png",
+      "sha256": "450cce6e2cb1514ab42ba93071a2dddf5b167bd9523cbff2c51859502d2e2f2f",
+      "variant": "text",
+      "generate": {
+        "prompt": "A colorful red macaw with blue wings",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "penguin-0": {
+      "file": "outputs/penguin-0.png",
+      "sha256": "ab9cd79a4720b6f24afc7088412bac8fc81fad931e9ad072464dc034a4d0c3ae",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little penguin wearing a red scarf",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "potion-0": {
+      "file": "outputs/potion-0.png",
+      "sha256": "8a820bcbc651c1928a1c5d756cc1cebfc76a1106c1fa69dd8fb8ae3f6e2f5be0",
+      "variant": "text",
+      "generate": {
+        "prompt": "A glowing pink potion in a round bottle with a cork",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "potion-blue-0": {
+      "file": "outputs/potion-blue-0.png",
+      "sha256": "59a85f136e236b46ae6477af904f6f1e487d8307d48b230b6b40b0a7157f8781",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": "A round glass bottle of blue potion with a cork",
+        "image": "inputs/potion.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "potion-green-0": {
+      "file": "outputs/potion-green-0.png",
+      "sha256": "59f68ef9430b869a5c6f6d5e949a3969bb4b7587bd3654f6ea8e1bbc99337c7c",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": "A round glass bottle of emerald green potion with a cork",
+        "image": "inputs/potion.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "potion-purple-0": {
+      "file": "outputs/potion-purple-0.png",
+      "sha256": "9a0a738a0c15d7ff323468275e7023ab895d0c5f4453ce09f75922f3d614e77a",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": "A round glass bottle of purple potion with a cork",
+        "image": "inputs/potion.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "potion-purple-1": {
+      "file": "outputs/potion-purple-1.png",
+      "sha256": "507a8f70fec9ccc8092ef9aa3d0fe5a4e5e1a53676b9293a1ba36285cc271019",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": "A round glass bottle of purple potion with a cork",
+        "image": "inputs/potion.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "potion-ref-1": {
+      "file": "outputs/potion-ref-1.png",
+      "sha256": "d7f0fbb4f9d053e80c1ca1511164cc12978aad2d7f506f77cda849575723e769",
+      "variant": "multimodal",
+      "generate": {
+        "prompt": null,
+        "image": "inputs/potion.png",
+        "seed": 713,
+        "count": 4,
+        "steps": 30,
+        "cfg": 2,
+        "fit": true,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "robot-0": {
+      "file": "outputs/robot-0.png",
+      "sha256": "abf16c830208f6d6f51e3ab3e6b20a9d859421f2b79f1f8295507f3d7aaef926",
+      "variant": "text",
+      "generate": {
+        "prompt": "A tiny yellow robot with a square head and blue eyes",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "rocket-0": {
+      "file": "outputs/rocket-0.png",
+      "sha256": "95d99d3305cf65fc68bb704080aeb716c036afcda4136d99cc2cc7fab42cdac3",
+      "variant": "text",
+      "generate": {
+        "prompt": "A white and red rocket ship with a blue window",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "sailboat-1": {
+      "file": "outputs/sailboat-1.png",
+      "sha256": "1422556a548501429615fbae353a9599b43e5566faed0b70dfd7f123f31bad42",
+      "variant": "text",
+      "generate": {
+        "prompt": "A sailboat with red and white sails",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "scholar-0": {
+      "file": "outputs/scholar-0.png",
+      "sha256": "2988b7329dbe9171609a3ecd843eb9c53d026ea0cedacb1827174542a66f5d0a",
+      "variant": "text",
+      "generate": {
+        "prompt": "A bearded wizard with a blue hat holding a magic wand",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "slime-1": {
+      "file": "outputs/slime-1.png",
+      "sha256": "20aa64c5181de3be622cb094aefdbda6799af1f8c31ce89d11186c5d4b94e621",
+      "variant": "text",
+      "generate": {
+        "prompt": "A smiling mint green slime with a golden crown",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "strawberry-0": {
+      "file": "outputs/strawberry-0.png",
+      "sha256": "be2973d74ad28b9c7bb09bd36b0d8d865191dcf2e084ad9b2fad78f02b5d1447",
+      "variant": "text",
+      "generate": {
+        "prompt": "A ripe red strawberry with green leaves",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "sunflower-0": {
+      "file": "outputs/sunflower-0.png",
+      "sha256": "b44e04dd40de4e51acf1ecd816fc33859264ad79e4c20b392dc1cfc8fe6ea4d3",
+      "variant": "text",
+      "generate": {
+        "prompt": "A single bright yellow sunflower with a brown center",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    },
+    "sushi-1": {
+      "file": "outputs/sushi-1.png",
+      "sha256": "a39ba3c0545934e6beb34d16c86c620b4c0ebad170db980aded479dede959e0b",
+      "variant": "text",
+      "generate": {
+        "prompt": "A piece of salmon nigiri sushi",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "v-bot-0": {
+      "file": "outputs/v-bot-0.png",
+      "sha256": "d61e8270d648eb3c1737e748fa218fb0942e2ac6db6222c350bbc4d899378971",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 768
+    },
+    "v-bot-1": {
+      "file": "outputs/v-bot-1.png",
+      "sha256": "2622a314d1142232cfa324151605a9d4b9c09ade630c7d30af85c35317affb86",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 769
+    },
+    "v-bot-2": {
+      "file": "outputs/v-bot-2.png",
+      "sha256": "02b348a8426c9983c37d8d781aea530c67b7a45ef8962164e3f8762c9426bbd6",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 2,
+      "effective_seed": 770
+    },
+    "v-bot-3": {
+      "file": "outputs/v-bot-3.png",
+      "sha256": "61a3df3116ce53013deb7a5b804fc576a4b17d1ebdbde5f3c083973b72338500",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 3,
+      "effective_seed": 771
+    },
+    "v-bot-4": {
+      "file": "outputs/v-bot-4.png",
+      "sha256": "51438bab8d17c3ea246d4df437d3bd059f2d0161c312366a6dfd28066b52476f",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 4,
+      "effective_seed": 772
+    },
+    "v-bot-5": {
+      "file": "outputs/v-bot-5.png",
+      "sha256": "47d182a3479d872c6913506876b9f4d7c06267041d26cb8b0080d39aef63b0b8",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 5,
+      "effective_seed": 773
+    },
+    "v-bot-6": {
+      "file": "outputs/v-bot-6.png",
+      "sha256": "878c58696146e73b3452105802ba454ae6b28147bc19190e5dca7a9e22fdf263",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 6,
+      "effective_seed": 774
+    },
+    "v-bot-7": {
+      "file": "outputs/v-bot-7.png",
+      "sha256": "9abe5e3c2b4d51864cf5c1ca2b183f1e3598b591be385c5ecdd9e0514b882458",
+      "variant": "text",
+      "generate": {
+        "prompt": "A cute little robot",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 7,
+      "effective_seed": 775
+    },
+    "v-pet-0": {
+      "file": "outputs/v-pet-0.png",
+      "sha256": "e4df4a8facbbf9d7a6c630b1fe8b7f05078e13970eeb96288e63c489c265672c",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 768
+    },
+    "v-pet-1": {
+      "file": "outputs/v-pet-1.png",
+      "sha256": "cb4f18b82212a5bbd0d62e984b695d5c9bd17169e8296964358dfbfa4db585c8",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 769
+    },
+    "v-pet-2": {
+      "file": "outputs/v-pet-2.png",
+      "sha256": "6f1f583606a784f7298edb55468499db09e2caf1d723754a8b1dc71c7f49ab79",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 2,
+      "effective_seed": 770
+    },
+    "v-pet-3": {
+      "file": "outputs/v-pet-3.png",
+      "sha256": "96ceafa4bc57cd4dfbf7033d245d6e3941d4e0dcb57e84f4e8539ef82eac0a01",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 3,
+      "effective_seed": 771
+    },
+    "v-pet-4": {
+      "file": "outputs/v-pet-4.png",
+      "sha256": "8e7ac4cdd696b0e73aae45b618730932b0a0027be3e547799d61bd2d5f329cc2",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 4,
+      "effective_seed": 772
+    },
+    "v-pet-5": {
+      "file": "outputs/v-pet-5.png",
+      "sha256": "a6656c3ff8f2b2c6c31a8f715382f5e10e87591c46aefc2963f86845207a9811",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 5,
+      "effective_seed": 773
+    },
+    "v-pet-6": {
+      "file": "outputs/v-pet-6.png",
+      "sha256": "1cb0932eb002c7372bb0c9f6a0b062c9711082214b0f9dc6b1820676772fbcd6",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 6,
+      "effective_seed": 774
+    },
+    "v-pet-7": {
+      "file": "outputs/v-pet-7.png",
+      "sha256": "d7fc07bef4e1c743f84302dba65f8426516e3d46dec02c5412680cf1d55e4d38",
+      "variant": "text",
+      "generate": {
+        "prompt": "A little baby dragon",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 7,
+      "effective_seed": 775
+    },
+    "v-wiz-0": {
+      "file": "outputs/v-wiz-0.png",
+      "sha256": "d85b6e06eef6eed848d228c42b6b905b099563e1bca331ae34f0d33c677d6c0b",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 768
+    },
+    "v-wiz-1": {
+      "file": "outputs/v-wiz-1.png",
+      "sha256": "a7ba886ad0f767dc0b2513afcdfc98690d6a6798f403f391b193f6abe129c04b",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 769
+    },
+    "v-wiz-2": {
+      "file": "outputs/v-wiz-2.png",
+      "sha256": "5cd29bb9182852c2f911cdda42a0a46fd0a1536c5c0587f1b97fc5f6b9ff1c88",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 2,
+      "effective_seed": 770
+    },
+    "v-wiz-3": {
+      "file": "outputs/v-wiz-3.png",
+      "sha256": "c745ec1dd4ba417767461076065fb347b15e23d8a4fdee3861de253e14210c06",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 3,
+      "effective_seed": 771
+    },
+    "v-wiz-4": {
+      "file": "outputs/v-wiz-4.png",
+      "sha256": "b9a739157ae9885ccd969c0ea650a3318f44dab5c552c875463aac0e16eac64e",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 4,
+      "effective_seed": 772
+    },
+    "v-wiz-5": {
+      "file": "outputs/v-wiz-5.png",
+      "sha256": "4489fb4ead2ee96697472ab175ae11922db9c6668c61b41a01dc24620279651e",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 5,
+      "effective_seed": 773
+    },
+    "v-wiz-6": {
+      "file": "outputs/v-wiz-6.png",
+      "sha256": "debbda50fcbdca7b1889f737d182681bcd32cf82090c3d68e021aa40a5402877",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 6,
+      "effective_seed": 774
+    },
+    "v-wiz-7": {
+      "file": "outputs/v-wiz-7.png",
+      "sha256": "29ea361caf0d7f96c90976686d57650648157c6016ac35458570b8359cbcb14b",
+      "variant": "text",
+      "generate": {
+        "prompt": "A wizard in a pointed hat",
+        "image": null,
+        "seed": 768,
+        "count": 8,
+        "steps": 30,
+        "cfg": 2,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 7,
+      "effective_seed": 775
+    },
+    "van-1": {
+      "file": "outputs/van-1.png",
+      "sha256": "4867334fd1572ef37163420553301cb83f27766db5789705445f39060c06325d",
+      "variant": "text",
+      "generate": {
+        "prompt": "A side view of a turquoise camper van with a white roof",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 1,
+      "effective_seed": 714
+    },
+    "windmill-0": {
+      "file": "outputs/windmill-0.png",
+      "sha256": "7f532b8482603af2ec69f4fc7f26c1b2cadef725d0e7df531bb3fde4b81d02a8",
+      "variant": "text",
+      "generate": {
+        "prompt": "A stone windmill with a red roof and white sails",
+        "image": null,
+        "seed": 713,
+        "count": 2,
+        "steps": 30,
+        "cfg": 3,
+        "fit": false,
+        "hard_alpha": false
+      },
+      "index": 0,
+      "effective_seed": 713
+    }
+  }
+}

@@ -1,27 +1,35 @@
 # Atlas v1 architecture
 
-Atlas generates a single 16 × 16 transparent sprite from Gaussian noise. The same transformer supports text and spatial inputs. Each checkpoint contains 316,339,696 generator parameters and one 384-value frequency buffer. The external 346,451,968-parameter text encoder loads only when a prompt is supplied. The generator does not use a VAE, palette quantizer or latent upscaler.
+Atlas is a single-stream diffusion transformer (DiT) operating directly on **16×16 RGBA** pixels. It starts with Gaussian noise and predicts how the four channels should change at each sampling step. Alpha is part of that prediction. There is no separate image decoder, palette quantizer or upscaler.
 
-## Inputs
+| Component | Shape or size |
+| --- | --- |
+| Generator | 316,339,696 parameters plus a buffer of 384 time frequencies |
+| Frozen text encoder | 346,451,968 parameters, loaded separately on the first text request |
+| Transformer | 24 blocks, width 768, 12 heads of 64 channels |
+| Feed-forward layer | 4,608 hidden features, GELU with tanh approximation |
+| Sprite state | 64 tokens, each representing a 2×2 RGBA patch |
+| Text | Up to 64 tokens, projected from 2,048 to 768 features |
+| Reference | 128×128 RGB mapped to 64 spatial tokens |
 
-1. Sample four channels of Gaussian noise on a 16 × 16 grid. A stride-two 2 × 2 convolution produces 64 sprite tokens. Add learned sprite positions.
-2. For text, run the original English description through the frozen [Voyage 4 Nano](https://huggingface.co/MongoDB/voyage-4-nano) bidirectional encoder. Atlas uses the 2,048-dimensional projected hidden state of each valid token with no pooling or embedding normalization. The learned text projection, layer normalization and positions produce up to 64 tokens of width 768.
-3. For an image, apply the orientation from its metadata. Composite alpha on RGB (229, 229, 229) and pad to a 128 × 128 square while preserving aspect ratio. Optionally fit the opaque region inside a 100 × 100 square first. Convert RGB to [−1, 1]. Four 4 × 4 stride-two convolutions with channels 32, 64, 128 and 768 map the image to an 8 × 8 grid. SiLU follows the first three convolutions. Normalize these tokens and add image positions.
-4. Include a learned null token for each missing modality. Mask unused keys and padding. Skip the 64 masked image patches for generation without a reference. The text checkpoint retains the same parameter layout but has never learned to consume images.
+The [text specialist](https://huggingface.co/trevor-nichols/atlas-v1-text) and [multimodal model](https://huggingface.co/trevor-nichols/atlas-v1-multimodal) share the same parameter layout. The image pathway becomes active only in the final 25,000 steps of [multimodal training](training.md). Use the 225k checkpoint whenever you supply an image.
 
-## Generator
+## How information flows
 
-A single sequence holds sprite and conditioning tokens. Each of 24 transformer blocks applies multi-head self-attention with 12 heads of 64 channels. A sinusoidal time embedding controls shifts, scales and gates for attention and the 4,608-wide GELU feed-forward layer. Conditioning tokens also update throughout the transformer. A final layer norm and linear projection read out 16 values per sprite token. Pixel shuffle restores four 16 × 16 channels.
+1. **Sprite.** A convolution with a 2×2 kernel and stride 2 embeds the current noisy sprite on an 8×8 grid. Learned positions distinguish the 64 patches.
+2. **Text.** Frozen [Voyage 4 Nano](https://huggingface.co/MongoDB/voyage-4-nano) processes the prompt with bidirectional attention. Atlas uses the projected hidden state at each valid token, without pooling or embedding normalization. A learned linear projection, layer normalization and positional embeddings put these vectors into the generator's feature space.
+3. **Reference.** The runtime applies EXIF orientation, composites alpha on RGB (229, 229, 229), and pads and resizes to a 128×128 square while preserving aspect ratio. Optional fitting first centers the region with alpha ≥128 within a 100×100 area. After scaling RGB to [−1, 1], four stride-two 4×4 convolutions project to 32, 64, 128 and 768 channels. SiLU follows the first three. Layer normalization and learned spatial positions complete the tokens.
+4. **Joint attention.** The transformer processes one sequence of sprite, text and image tokens. Each missing input activates its learned null token. Padding and disabled keys are masked. Without a reference, the sampler skips the 64 image patches. Each block updates the conditioning tokens alongside the sprite, so spatial and language information can interact throughout the network.
+5. **Time and output.** A sinusoidal time embedding passes through two learned layers. Each block derives shifts, scales and residual gates for attention and the feed-forward network. After the last block a layer norm and linear projection produce 16 values per sprite token. Pixel shuffle restores four 16×16 velocity channels.
+
+See the [generator](../src/atlas_sprites/_dit.py), [encoder integration](../src/atlas_sprites/_encoder.py) and [inference pipeline](../src/atlas_sprites/pipeline.py).
 
 ## Sampling
 
-The model predicts velocity along a straight path from noise to a normalized RGBA target. At guidance scale g, the velocity equals the empty prediction plus g times the difference between conditioned and empty predictions. The empty branch drops both modalities. A scale of 1 uses a single conditioned pass. The solver accumulates in FP32 with a uniform grid through min(1 − 1/steps, 0.95), then advances to 1 with the final velocity. The default is 30 calls. The API clamps to [−1, 1], maps to bytes, optionally thresholds alpha at 128 and clears RGB where alpha is zero.
+The default sampler performs 30 Euler steps along the learned path from noise to the target. With classifier-free guidance at scale `g`, the velocity is `v_empty + g × (v_conditioned − v_empty)`. The empty branch masks both text and image. At scale 1, the sampler evaluates only the conditioned branch. Otherwise it batches both evaluations in one forward pass per step.
 
-The trained runtime uses BF16 generator and encoder weights on supported accelerators. Sinusoidal frequencies and rotary position frequencies stay FP32. CPU and CUDA without native BF16 use FP32. Sampling uses an independent CPU noise generator for each seed. Device kernels, precision and batch shape may affect the resulting pixels.
+The evaluation times are uniformly spaced from zero through `min(1 − 1/steps, 0.95)`. The final update integrates the remaining interval to 1. The runtime accumulates the state in FP32, clamps it to [−1, 1] and maps it to unsigned bytes. It optionally thresholds alpha at 128 and always clears RGB where alpha is zero.
 
-## Training lineage
+## Precision and reproducibility
 
-Both variants use an exponential moving average with decay 0.999. The first 200,000 updates trained the generator from scratch on text and targets, with 10% random caption dropout. The 225,000-step checkpoint continues that run for 25,000 updates with 40% text, 35% image, 20% image plus text and 5% unconditional examples. No extra caption dropout was applied in this phase. Each update used 64 examples. The loss emphasizes visible color while supervising alpha everywhere. Target sprites remain at native resolution.
-
-The training pool included 1,127,509 records, of which 1,050,109 had eligible references. Original captions were retained. Selection excluded reserved development families, protected evaluation IDs, normalized protected captions, and screened exact or near-duplicate leakage. The uppercase Atlas name here refers to the generator. Angais independently published the Pixel Art Atlas dataset.
-
+The Safetensors files contain FP32 generator weights averaged during training. The runtime uses BF16 on supported Apple and NVIDIA accelerators and falls back to FP32 elsewhere. Time and rotary position frequencies remain FP32. Each seed creates its own Gaussian tensor with a CPU random generator. Accelerator kernels, precision and batch size can still change individual pixels. See the [cross-device checks](benchmarks.md#inference-checks) before relying on byte-for-byte reproduction.

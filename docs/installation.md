@@ -1,10 +1,29 @@
-# Installation and operation
+# Install Atlas Sprites
 
-## Requirements
+Use Python 3.11 or newer and a compatible [PyTorch build](https://pytorch.org/get-started/locally/). The commands below use a macOS or Linux shell. You can run every example locally after downloading the required weights.
 
-Use Python 3.11+ and a compatible PyTorch build. The release checks used Python 3.14 on Apple Silicon for both models and Python 3.12.3 on Linux with an RTX 4090 for the text specialist. See [verification results](benchmarks.md) for the tested versions. [PyTorch's installation selector](https://pytorch.org/get-started/locally/) lists current Python, OS and GPU combinations. The complete Mac environment is recorded in [requirements-macos.txt](../requirements-macos.txt). Do not install that platform-specific snapshot on a CUDA machine.
+## 1. Install the runtime
 
-Use an isolated environment. On macOS and Linux, run the following commands from the source checkout.
+```sh
+git clone https://github.com/trevor-nichols/atlas-sprites.git
+cd atlas-sprites
+```
+
+Choose **one** of the following installation methods. On NVIDIA, check the [CUDA instructions](#device-selection) before installing the package.
+
+### With uv
+
+Create a [uv virtual environment](https://docs.astral.sh/uv/pip/environments/) and install the checkout.
+
+```sh
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install .
+uv pip check
+atlas-sprites --help
+```
+
+### With pip
 
 ```sh
 python3 -m venv .venv
@@ -15,74 +34,107 @@ python -m pip check
 atlas-sprites --help
 ```
 
-To use a review wheel in an activated virtual environment, replace the source installation step with `python -m pip install atlas_sprites-1.0.0rc1-py3-none-any.whl` from the distribution directory. The wheel contains the runtime. Use the source archive for documentation, examples and tests. For the pinned Mac dependencies, run `python -m pip install -r requirements-macos.txt` before installing the package on the matching Python and macOS platform.
+### Device selection
 
-For an NVIDIA machine install the matching CUDA-enabled Torch wheel before `python -m pip install .`. Check `python -c "import torch; print(torch.cuda.is_available())"` and select `--device cuda`. On Apple Silicon, select `--device mps`. The default `auto` checks CUDA first, then MPS, then CPU. Explicitly requested unavailable devices fail with an error. On CPU, setting `OMP_NUM_THREADS=2` can be useful when sharing a computer.
+The default `auto` tries CUDA first, then Apple Silicon MPS, then CPU. Explicitly choosing an unavailable device raises an error. Use `--device` on the command line or pass `device="cpu"`, `device="mps"` or `device="cuda"` to `Atlas`.
 
-## Weight layout
+| Device | Setup and checks |
+| --- | --- |
+| CPU | FP32. Set `OMP_NUM_THREADS=2` to limit CPU use on a shared machine. |
+| Apple Silicon | Use native arm64 Python. Check `python -c "import torch; print(torch.backends.mps.is_available())"`. Atlas uses BF16 on MPS with macOS 14 or newer and FP32 on earlier versions. |
+| NVIDIA CUDA | In the activated environment, use [PyTorch's installation selector](https://pytorch.org/get-started/locally/) to install the Torch wheel for your system **before** installing Atlas. Use `uv pip install` in place of `pip install` with uv. Check `python -c "import torch; print(torch.cuda.is_available())"`. Atlas selects BF16 if supported natively, otherwise FP32. |
 
-After installing the runtime, follow the [private download instructions](../README.md) or use the matching RC1 files supplied separately for review. The private Hub repository contains the text variant only. The CLI reads from a directory. Each variant is self-contained except for the shared text encoder. Copy files as bytes. Editing or reformatting the config invalidates its integrity check.
+We checked both generators on Apple Silicon with Python 3.14 and the text specialist on Linux with Python 3.12.3 and an RTX 4090. The [macOS dependency snapshot](../requirements-macos.txt) is specific to that Mac environment. See [device checks and timings](benchmarks.md#inference-checks).
 
-```text
-weights/
-  text/
-    config.json
-    model.safetensors
+## 2. Download the generators
+
+The package installs the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli). Run either or both commands from the checkout. The [text specialist](https://huggingface.co/trevor-nichols/atlas-v1-text) is the default recommendation for text. The [multimodal model](https://huggingface.co/trevor-nichols/atlas-v1-multimodal) accepts images, text or both.
+
+```sh
+hf download trevor-nichols/atlas-v1-text --local-dir weights/text
+hf download trevor-nichols/atlas-v1-multimodal --local-dir weights/multimodal
 ```
 
-Allow about 1.27 GB per generator and 705 MB for the shared encoder, plus Python and PyTorch. A load reads and checks the entire selected weight file, so an external drive can slow startup. Reuse the same Atlas instance for interactive use. Only download checkpoints from a trusted distribution and verify the checksums. The Python package pins the two configuration hashes. Each configuration pins a Safetensors hash.
+Allow approximately 1.27 GB per generator and 705 MB for the shared text encoder, in addition to Python and PyTorch. Each generator directory needs its matching `config.json` and `model.safetensors`. The package checks the configuration against a pinned SHA-256 digest, then verifies the weights against the configuration. Preserve both files byte for byte. If verification fails, check that the model and package versions match, then download a fresh copy.
 
-Verify the supplied files in each complete model directory before use with `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Each checksum file covers the model card and preview as well as the generator and configuration. Check the distributions directory separately with the same command.
+To verify the complete snapshots, run the following in each downloaded model folder. Use the command for your operating system.
 
-## Offline operation
+```sh
+# macOS
+shasum -a 256 -c SHA256SUMS
+# Linux
+sha256sum -c SHA256SUMS
+```
 
-The first text request fetches only a pinned set of public data files from [MongoDB/voyage-4-nano](https://huggingface.co/MongoDB/voyage-4-nano/tree/587d8d6dcaec029a9779c2098d6af020e4a07c01). The package verifies each named file by SHA-256. No downloaded Python code runs. The package does not require an inference API key or send prompts and images to a provider.
+## 3. Generate a sprite
 
-To populate a local folder in advance on a connected computer with the package installed, run this once.
+Run the examples from the repository root. The first text request also downloads the pinned [Voyage 4 Nano encoder](https://huggingface.co/MongoDB/voyage-4-nano). Image-only inference skips the encoder.
+
+```sh
+atlas-sprites --model weights/text --prompt "A purple wizard with a crooked hat" --seed 713 --output wizard.png
+atlas-sprites --model weights/multimodal --image examples/reference.png --fit --output reference-sprite.png
+atlas-sprites --model weights/multimodal --image examples/reference.png --fit --prompt "A red apple with a green leaf" --output apple.png
+```
+
+For repeated requests, keep one model loaded. Each `generate` call returns a list of Pillow RGBA images. The Python API accepts a path or a Pillow image as the reference.
+
+```python
+from PIL import Image
+from atlas_sprites import Atlas
+
+model = Atlas("weights/multimodal", device="auto")
+sprites = model.generate(
+    "A red apple with a green leaf",
+    image="examples/reference.png",
+    fit=True,
+    seed=713,
+    count=4,
+    steps=30,
+    cfg=2,
+)
+for index, sprite in enumerate(sprites):
+    sprite.save(f"variation-{index}.png")
+
+sprites[0].resize((256, 256), Image.Resampling.NEAREST).save("preview.png")
+```
+
+### Settings
+
+| Option | Behavior |
+| --- | --- |
+| `--prompt` | Short English description. The limits are 512 characters and 64 encoder tokens. Longer prompts raise an error. |
+| `--image` | A Pillow-readable image. Start with one isolated subject and a simple background. |
+| `--fit` | Center the region with alpha of at least 128 on a light-gray square. For an opaque photograph this fits the whole image. Remove the background first if needed. |
+| `--seed` | Integer from 0 to 4,294,967,295. Defaults to 713. |
+| `--count` | 1–16. Each variation increments the seed with 32-bit wraparound. Use one at a time on low-memory devices. |
+| `--cfg` | 0–8. Start at 3 for text or 2 with a reference. Try 2 for more variation from text. |
+| `--steps` | 1–80. The default and evaluation setting is 30. |
+| `--hard-alpha` | Threshold alpha at 128 for binary transparency. The default preserves continuous alpha. |
+| `--output` | PNG path. For multiple results, `sprite.png` becomes `sprite-01.png`, `sprite-02.png` and so on. The CLI refuses to overwrite existing outputs. |
+
+## Offline inference
+
+The local runtime processes prompts and images on your device. For text or combined conditioning on an offline machine, populate the shared encoder directory ahead of time. Run this with the installed package on a connected computer.
 
 ```python
 from huggingface_hub import snapshot_download
 from atlas_sprites._encoder import FILES, REPO, REVISION
 
-snapshot_download(REPO, revision=REVISION, allow_patterns=list(FILES),
-                  local_dir="encoder", token=False)
+snapshot_download(
+    REPO, revision=REVISION, allow_patterns=list(FILES),
+    local_dir="encoder", token=False,
+)
 ```
 
-Keep the upstream license and notice with that snapshot. Transfer the folder with the installed environment or install the package on the destination first. Use `--encoder-dir encoder` or `Atlas("weights/text", encoder_dir="encoder")`. A prepopulated Hub cache also works with `HF_HUB_OFFLINE=1`. Image-only use needs just the multimodal generator and installed package.
+Transfer this directory, including the upstream license and notice, along with the generator folders. Install the runtime on the destination. Use `--encoder-dir encoder` or `Atlas("weights/text", encoder_dir="encoder")`. The runtime verifies every required encoder file by SHA-256 and executes no downloaded model code. If you have already populated the normal Hugging Face cache on that machine, you can also use `HF_HUB_OFFLINE=1`.
 
-## Options
+## Run the tests
 
-| Option | Behavior |
-| --- | --- |
-| `--seed` | Integer from 0 to 4,294,967,295. Defaults to 713. |
-| `--count` | 1–16. Additional results increment the seed with 32-bit wraparound. |
-| `--cfg` | 0–8. Defaults to 3 for text, 2 with references. Try 2 for more text variation. |
-| `--steps` | 1–80. Use 30 to reproduce the benchmark settings. |
-| `--image` | A Pillow-readable image, ideally a tightly cropped transparent PNG. |
-| `--fit` | Fit the visible bounding box on a light-gray square. This consumes existing alpha. For photos, isolate the subject first. |
-| `--hard-alpha` | Set alpha to 0 or 255 using a threshold of 128. |
-| `--output` | New PNG filename. With multiple draws, `sprite.png` becomes `sprite-01.png`, `sprite-02.png` and so on. Existing outputs are never overwritten. |
-
-Descriptions are limited to 512 characters and 64 encoder tokens. Use short phrases. If the model follows unwanted scenery, isolate the subject or supply an accurate object name. If memory runs low, request one image at a time. The optional background removal in the development playground is separate from this portable package.
-
-## Tests
+The first command runs the small offline tests. The second also exercises both generators and all three conditioning modes using a short three-step sampling check. It requires the two weight directories and access to the encoder or a populated encoder cache.
 
 ```sh
 python -m unittest discover -v -s tests
-ATLAS_TEST_WEIGHTS=weights ATLAS_TEST_DEVICE=cpu python -m unittest discover -v -s tests
+ATLAS_TEST_WEIGHTS=weights ATLAS_TEST_DEVICE=cpu ATLAS_TEST_MULTIMODAL=1 python -m unittest discover -v -s tests
 ```
 
-Replace `cpu` with `mps` or `cuda` on matching hardware. The second command tests the text weights. Internal reviewers with both model directories can set `ATLAS_TEST_MULTIMODAL=1` to include the additional image cases. Use the README examples for a full 30-step quality check.
-
-
-
-## Local multimodal review
-
-The runtime supports image-only and combined conditioning for reviewers who already have the local 225k export. Keep its matching files in `weights/multimodal/`. These examples use the original geometric apple input. The weights are unavailable for download.
-
-```sh
-atlas-sprites --model weights/multimodal --image examples/reference.png --fit --output reference-sprite.png
-atlas-sprites --model weights/multimodal --image examples/reference.png --fit --prompt "A red apple with a green leaf" --output apple.png
-```
-
-Use guidance 2 and 30 steps. Begin with a tightly cropped foreground. A prompt can supply missing details. Conflicting edits are unreliable.
+Replace `cpu` with `mps` or `cuda` on the corresponding hardware. Omit `ATLAS_TEST_MULTIMODAL=1` to test just the text specialist. Use the 30-step examples above for a visual check.

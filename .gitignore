@@ -20,7 +20,3 @@ output/
 .huggingface/
 *.log
 *.whl
-
-# Local multimodal review files
-examples/multimodal-*.png
-examples/conditioning.png
