@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atlas-sprites"
+version = "1.0.0rc1"
+description = "Native 16 by 16 RGBA sprite inference with Atlas v1"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.10,<3",
+  "safetensors>=0.6,<1",
+  "numpy>=2,<3",
+  "Pillow>=11,<13",
+  "transformers>=5.27,<6",
+  "huggingface-hub>=1,<3",
+]
+
+[project.scripts]
+atlas-sprites = "atlas_sprites.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atlas_sprites"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/atlas_sprites", "README.md", "docs", "tests", "examples", "THIRD_PARTY.md", "pyproject.toml", "requirements-macos.txt"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"THIRD_PARTY.md" = "atlas_sprites/THIRD_PARTY.md"

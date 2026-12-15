@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+*.safetensors
+*.pt
+*.ckpt
+*.bin
+*.parquet
+*.sqlite
+weights/
+output/
+.cache/
+.huggingface/
+*.log
+*.whl
+
+# Local multimodal review files
+examples/multimodal-*.png
+examples/conditioning.png

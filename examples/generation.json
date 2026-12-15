@@ -1,0 +1,140 @@
+{
+  "device": "mps",
+  "release": "1.0.0rc1",
+  "fit": false,
+  "hard_alpha": false,
+  "outputs": [
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-wizard.png",
+      "prompt": "A purple wizard with a crooked hat",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "d052ce4f06c04c31f4cb202a044bad6dbf7399830c83ac988d995a29c3abbef6"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-crab-0.png",
+      "prompt": "A blue crab with one oversized claw",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 4,
+      "sha256": "15941d4939a7aae05ac5fa772f6b0ecfa31dab42a1bb345b5b685a33c0c2de39"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-crab-1.png",
+      "prompt": "A blue crab with one oversized claw",
+      "seed": 714,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 4,
+      "sha256": "2bcd9721ebe741ac1efc601c1178216157fee7ad2aa210bd71953dd486713049"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-crab-2.png",
+      "prompt": "A blue crab with one oversized claw",
+      "seed": 715,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 4,
+      "sha256": "5daaf05a71a4c36df70fa1441d939f4605c9573cef5a8e37ec50c73c5c3b3fdd"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-crab-3.png",
+      "prompt": "A blue crab with one oversized claw",
+      "seed": 716,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 4,
+      "sha256": "916ca23fd1be4bc1a11bbf6269b80ece8cba1d787473a4fb2a5a48f964079c32"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-fox.png",
+      "prompt": "An orange fox with a long fluffy tail",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "b6ab6c7975b30ef9aea415803adc84b1497fed60b9328329952e422c5cb0b4fd"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-airship.png",
+      "prompt": "A purple airship with a striped balloon",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "eee73341d35d8a4103cf35ade308de68de459afe2526dd40face188b4cdef88f"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-house.png",
+      "prompt": "A round cottage with a red mushroom roof",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "e4dba00b10c9f3c9129fe8d28441df48ea5d81bbb4c15f4cb7075d66d928a298"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-gem.png",
+      "prompt": "A glowing emerald in a silver ring",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "9405c5c347a4ecab11d5548b44a0d3f131faa53e2131bd7f572e55259d18cc9e"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-radio.png",
+      "prompt": "A vintage yellow radio with a short antenna",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "a58ca4e2b59fd2baa91cfb1a00186b0d11b9f2663fba61aeab8666d0160645fc"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-cake.png",
+      "prompt": "A slice of pink cake with a cherry on top",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "ea81252e9fda1258b250964e577948ad8efda4f8262f30768c7d2935d418c0ab"
+    },
+    {
+      "variant": "text",
+      "mode": "text",
+      "name": "text-owl.png",
+      "prompt": "A little brown owl with a white belly",
+      "seed": 713,
+      "steps": 30,
+      "cfg": 3,
+      "batch": 1,
+      "sha256": "fcacbdd65b4c0362f8c0a115bec744527b18f1360e571f7cd64523de4d84efdd"
+    }
+  ]
+}
